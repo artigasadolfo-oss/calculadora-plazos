@@ -171,7 +171,7 @@ body{font-family:var(--sans);background:var(--ink-50);color:var(--ink-900);font-
       <div class="navlink" data-grupo="Concursal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>Concursal</span></div>
       <div class="navlink" data-grupo="__pers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Personalizado</span></div>
       <div class="nsec" style="margin-top:6px">Fuentes</div>
-      <div class="sideinfo">Festivos verificados contra DOGV: laboral CV 2026 y 2027 + fiestas locales 2026 y 2027 de las 13 sedes judiciales (partidos judiciales) de la provincia de Alicante. Elige la sede del órgano, no el municipio de la parte: Altea cuenta como Benidorm; La Nucía, como Villajoyosa.<br><br>Motor idéntico a computa_plazo.py (skill plazos-procesales). Paridad verificada 26/08/2026.</div>
+      <div class="sideinfo">Festivos verificados contra DOGV: laboral CV 2026 y 2027 + fiestas locales 2026 y 2027 de las 13 sedes judiciales (partidos judiciales) de la provincia de Alicante, y Madrid capital (solo 2027: Decreto 82/2026, BOCM 01-10-2026). Elige la sede del órgano, no el municipio de la parte: Altea cuenta como Benidorm; La Nucía, como Villajoyosa.<br><br>Motor idéntico a computa_plazo.py (skill plazos-procesales). Paridad verificada 26/08/2026.</div>
     </div>
     <div class="user"><div class="av">AA</div><div><div class="un">Adolfo Artigas</div><div class="ur">Despacho</div></div></div>
   </aside>
@@ -336,9 +336,11 @@ const wd = d => (d.getUTCDay()+6)%7;
 let FEST = new Map(), FEST_GEN_ANIOS = new Set();
 function cargaFestivos(sede){
   FEST = new Map(); FEST_GEN_ANIOS = new Set();
-  for(const [f,desc] of DATOS.generales){ FEST.set(f,desc); FEST_GEN_ANIOS.add(+f.slice(0,4)); }
-  if(sede && sede!=="NINGUNA" && DATOS.locales[sede]){
-    for(const [f,desc] of DATOS.locales[sede]){
+  const mad=(sede==="MADRID"&&DATOS.madrid);
+  for(const [f,desc] of (mad?DATOS.madrid.generales:DATOS.generales)){ FEST.set(f,desc); FEST_GEN_ANIOS.add(+f.slice(0,4)); }
+  const locs=mad?DATOS.madrid.locales:(sede&&sede!=="NINGUNA"?DATOS.locales[sede]:null);
+  if(locs){
+    for(const [f,desc] of locs){
       const d=(desc&&desc!=="festivo local")?desc+" — festivo local de "+cap(sede):"Festivo local de "+cap(sede);
       FEST.set(f,d);
     }
@@ -387,6 +389,7 @@ function montaSedes(){
   const og2=document.createElement("optgroup"); og2.label="────── Resto de sedes judiciales ──────";
   for(const s of resto){ const o=document.createElement("option"); o.value=s; o.textContent=cap(s); og2.appendChild(o); }
   sel.appendChild(og2);
+  if(DATOS.madrid){ const ogm=document.createElement("optgroup"); ogm.label="────── Otras comunidades (solo 2027) ──────"; const om=document.createElement("option"); om.value="MADRID"; om.textContent="Madrid (capital)"; ogm.appendChild(om); sel.appendChild(ogm); }
   const og3=document.createElement("optgroup"); og3.label="──────";
   const o=document.createElement("option"); o.value="NINGUNA"; o.textContent="Sin festivos locales"; og3.appendChild(o);
   sel.appendChild(og3);
@@ -547,7 +550,7 @@ function calcular(){
   const anios=new Set(); { let d2=new Date(base); while(d2<=venc){ anios.add(d2.getUTCFullYear()); d2=addDays(d2,32); } anios.add(venc.getUTCFullYear()); if(gracia) anios.add(gracia.getUTCFullYear()); }
   const sinGen=[...anios].filter(a=>!FEST_GEN_ANIOS.has(a));
   if(sinGen.length) av+=aviso("brick","<b>AVISO CRÍTICO:</b> el tramo afecta a año(s) SIN calendario de festivos cargado: "+sinGen.join(", ")+". El vencimiento puede ser ERRÓNEO. Actualice la herramienta con el calendario oficial (BOE/DOGV).");
-  const sinLoc=[...anios].filter(a=>!DATOS.aniosLocales.includes(a));
+  const sinLoc=[...anios].filter(a=>!((sede==="MADRID"&&DATOS.madrid)?DATOS.madrid.anios:DATOS.aniosLocales).includes(a));
   if(sede!=="NINGUNA" && sinLoc.length && !sinGen.length) av+=aviso("ocre","<b>[verificar]</b> Festivos LOCALES de "+cap(sede)+" no cargados para: "+sinLoc.join(", ")+". El cómputo usa solo los festivos generales en ese tramo.");
   $("avisos").innerHTML=av;
 
