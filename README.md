@@ -8,7 +8,7 @@ Herramienta interna. Cómputo de plazos procesales civiles (LEC) con:
   Villajoyosa y Alicante destacadas; las 13 sedes de partido judicial de la provincia, según el Censo Judicial; un municipio sin juzgado propio se computa con su sede: Altea → Benidorm, La Nucía → Villajoyosa)
 - Calendarios verificados contra el DOGV: Decreto 100/2025 (laboral CV 2026),
   Decreto 42/2026 (laboral CV 2027), Resolución 12/11/2025 (fiestas locales 2026), Resolución 25/11/2026 (fiestas locales 2027, DOGV-2026-38161)
-- Tipos de plazo predefinidos (contestación, recursos, ejecución, concursal)
+- Tipos de plazo predefinidos (contestación, oposición al monitorio, recursos, ejecución, concursal)
   con su artículo, cómputo natural/sustantivo, y calendario visual del cómputo
 
 Motor idéntico a `computa_plazo.py` (skill `plazos-procesales` del despacho);

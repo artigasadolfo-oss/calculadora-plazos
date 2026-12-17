@@ -285,6 +285,7 @@ const DATOS = {"generales": [["2025-01-01", "Año Nuevo"], ["2025-01-06", "Epifa
 const TIPOS = {
   "contestacion-ordinario":[20,"d",false,"Contestación al ordinario","art. 404 LEC"],
   "contestacion-verbal":[10,"d",false,"Contestación al verbal","art. 438 LEC"],
+  "monitorio-requerimiento-815-1":[20,"d",false,"Oposición al monitorio (deudor)","art. 815.1 LEC"],
   "declinatoria":[10,"d",false,"Declinatoria","art. 64 LEC"],
   "audiencia-previa-subsanar":[10,"d",false,"Subsanación audiencia previa",""],
   "reposicion":[5,"d",false,"Reposición","art. 452 LEC"],
@@ -309,12 +310,13 @@ const TIPOS = {
 };
 const SUSTANTIVOS = new Set(["caducidad-518","comunicacion-concurso"]);
 const GRUPOS = [
-  ["Declarativos",["contestacion-ordinario","contestacion-verbal","declinatoria","audiencia-previa-subsanar"]],
+  ["Declarativos",["contestacion-ordinario","contestacion-verbal","monitorio-requerimiento-815-1","declinatoria","audiencia-previa-subsanar"]],
   ["Recursos",["reposicion","oposicion-reposicion","revision-decreto","apelacion","oposicion-apelacion","oposicion-impugnacion-adhesiva","casacion","queja","aclaracion","complemento","subsanacion","nulidad-actuaciones","impugnacion-costas"]],
   ["Ejecución",["espera-548","caducidad-518","oposicion-ejecucion","impugnacion-oposicion-ejecucion","oposicion-ejecucion-provisional"]],
   ["Concursal",["comunicacion-concurso"]],
 ];
 const NOTAS_TIPO = {
+  "monitorio-requerimiento-815-1":"Plazo del DEUDOR requerido (art. 815.1 LEC): 20 días hábiles para pagar o para comparecer y presentar escrito de oposición fundado y motivado. Corre desde el día siguiente al del requerimiento efectivamente practicado (no desde la fecha del decreto de admisión). Si no paga ni se opone, el LAJ da por terminado el monitorio y el acreedor puede pedir la ejecución sin esperar los 20 días del art. 548 (art. 816.1). El escrito de oposición lleva abogado y procurador cuando la cuantía lo exija (art. 818.1) [verificar umbral]. Presentada la oposición en plazo, el asunto se resuelve en juicio con fuerza de cosa juzgada (art. 818.1). Gracia del 135.5 aplicable [verificar] si la oposición se presenta por LexNET.",
   "espera-548":"Espera del art. 548 LEC: 20 días hábiles desde la notificación al ejecutado antes de despachar ejecución. EXCEPCIÓN en el monitorio (art. 816.1 LEC).",
   "caducidad-518":"Anote esta fecha en la cartera: pasados 5 años desde la firmeza, la demanda ejecutiva no se despacha. La fecha introducida debe ser la de FIRMEZA.",
   "impugnacion-oposicion-ejecucion":"Plazo del EJECUTANTE desde el traslado del escrito de oposición.",
